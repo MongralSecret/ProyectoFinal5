@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechWorld – Mi Cuenta</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+  <script src="script.js" defer></script>  
+</head>
+
+<body class="login-page">
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="mainNavbar">
+    <div class="navbar-inner">
+      <a href="main.html" class="navbar-logo">
+        <img src="Logo1.png" alt="Logo TechWorld" class="logo-img">
+        <span class="logo-texto">TechWorld</span>
+      </a>
+      <button class="navbar-hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="navbar-links" id="navLinks">
+        <a href="main.html"      class="nav-link">Inicio</a>
+        <a href="nosotros.html"  class="nav-link">Nosotros</a>
+        <a href="productos.html" class="nav-link">Productos</a>
+        <a href="login.html"     class="nav-link nav-link-activo" id="navCuentaLink">
+          <span id="nombreUsuarioNav">Mi Cuenta</span>
+        </a>
+      </nav>
+      <div class="navbar-iconos">
+        <button class="icono-carrito" id="btnCarrito" title="Carrito" aria-label="Abrir carrito">
+          🛒 <span class="carrito-badge" id="carritoBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MAIN ============ -->
+  <main class="login-main">
+
+    <!-- ——— VISTA PERFIL (cuando ya está logueado) ——— -->
+    <div id="perfilUsuario" class="perfil-card" style="display:none">
+      <div class="perfil-avatar">👤</div>
+      <h2 id="perfilNombre"></h2>
+      <p id="perfilEmail" class="perfil-username"></p>
+
+      <div class="perfil-info" id="perfilDatosCompletos"></div>
+
+      <div class="perfil-acciones">
+        <a href="compras.html"   class="btn">🛍️ Mis Compras</a>
+        <a href="productos.html" class="btn" style="background:royalblue">🖥️ Ver Productos</a>
+        <button class="btn" id="btnCerrarSesionPerfil" style="background:crimson">🚪 Cerrar Sesión</button>
+      </div>
+    </div>
+
+    <!-- ——— TARJETA DE AUTH (login + registro) ——— -->
+    <div id="loginFormContainer" class="login-container">
+
+      <!-- Logo dentro de la tarjeta -->
+      <div class="login-logo">
+        <img src="Logo1.png" alt="TechWorld" style="height:2.4rem">
+        <span class="logo-texto" style="font-size:1.3rem">TechWorld</span>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab tab-activo" id="tabLogin">Iniciar Sesión</button>
+        <button class="auth-tab"            id="tabRegistro">Crear Cuenta</button>
+      </div>
+
+      <!-- ——— PANEL LOGIN ——— -->
+      <div id="panelLogin" class="auth-panel">
+
+        <div class="campo">
+          <label for="loginUsuario">Usuario</label>
+          <input class="input-control" type="text" id="loginUsuario"
+                 placeholder="Tu nombre de usuario" autocomplete="username">
+        </div>
+
+        <div class="campo">
+          <label for="loginClave">Contraseña</label>
+          <div class="campo-password">
+            <input class="input-control" type="password" id="loginClave"
+                   placeholder="Tu contraseña" autocomplete="current-password">
+            <button type="button" class="btn-toggle-pwd" data-target="loginClave" title="Mostrar/ocultar">👁</button>
+          </div>
+        </div>
+
+        <button class="btn-enviar" id="btnConfirmarLogin">Ingresar →</button>
+
+        <p class="auth-switch">
+          ¿No tienes cuenta?
+          <button class="link-btn" id="switchToReg">Regístrate gratis</button>
+        </p>
+
+      </div>
+
+      <!-- ——— PANEL REGISTRO ——— -->
+      <div id="panelRegistro" class="auth-panel" style="display:none">
+
+        <div class="campo">
+          <label for="regNombre">Nombre Completo <span class="req">*</span></label>
+          <input class="input-control" type="text" id="regNombre"
+                 placeholder="Ej. Ana García Ríos">
+        </div>
+
+        <div class="campo">
+          <label for="regUsuario">Nombre de usuario <span class="req">*</span></label>
+          <input class="input-control" type="text" id="regUsuario"
+                 placeholder="Ej. ana_g (sin espacios)" autocomplete="username">
+        </div>
+
+        <div class="campo">
+          <label for="regCorreo">Correo electrónico <span class="req">*</span></label>
+          <input class="input-control" type="email" id="regCorreo"
+                 placeholder="correo@ejemplo.com" autocomplete="email">
+        </div>
+
+        <div class="campo">
+          <label for="regClave">
+            Contraseña <span class="req">*</span>
+            <span class="campo-hint">(mín. 6 caracteres)</span>
+          </label>
+          <div class="campo-password">
+            <input class="input-control" type="password" id="regClave"
+                   placeholder="Elige una contraseña" autocomplete="new-password">
+            <button type="button" class="btn-toggle-pwd" data-target="regClave" title="Mostrar/ocultar">👁</button>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="regClaveConfirm">Confirmar contraseña <span class="req">*</span></label>
+          <input class="input-control" type="password" id="regClaveConfirm"
+                 placeholder="Repite tu contraseña">
+        </div>
+
+        <div class="campo">
+          <label for="regTelefono">Teléfono <span class="campo-hint">(opcional)</span></label>
+          <input class="input-control" type="tel" id="regTelefono"
+                 placeholder="+51 999 888 777">
+        </div>
+
+        <div class="campo">
+          <label for="regDireccion">Dirección <span class="campo-hint">(opcional)</span></label>
+          <input class="input-control" type="text" id="regDireccion"
+                 placeholder="Av. Principal 123, Lima">
+        </div>
+
+        <div class="registro-beneficios">
+          <p>✅ Al registrarte podrás:</p>
+          <ul>
+            <li>Agregar productos al carrito</li>
+            <li>Guardar tu dirección de entrega</li>
+            <li>Ver el historial de tus pedidos</li>
+          </ul>
+        </div>
+
+        <button class="btn-enviar" id="btnConfirmarRegistro">Crear Cuenta 🚀</button>
+
+        <p class="auth-switch">
+          ¿Ya tienes cuenta?
+          <button class="link-btn" id="switchToLogin">Inicia sesión</button>
+        </p>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-inner">
+      <span class="logo-texto">TechWorld</span>
+      <p class="copyright">© 2025 TechWorld – Especialistas en Alta Performance</p>
+      <a href="admin.html" class="btn-admin-footer">🔐 Admin</a>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL CARRITO ============ -->
+  <div class="modal" id="modalCarrito" role="dialog" aria-modal="true">
+    <div class="contenido-modal modal-carrito-contenido">
+      <div class="modal-header">
+        <h3>🛒 Mi Carrito</h3>
+        <button class="btn-cerrar-modal" id="btnCerrarCarrito">✕</button>
+      </div>
+      <div class="carrito-body" id="listaCarrito"></div>
+      <div class="carrito-footer">
+        <div class="carrito-total-row">
+          <span>Total:</span>
+          <span class="carrito-total-precio">S/ <strong id="totalCarrito">0.00</strong></span>
+        </div>
+        <a href="compras.html" class="btn-pagar">Proceder al Pago 💳</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

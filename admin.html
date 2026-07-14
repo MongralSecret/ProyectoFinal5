@@ -1,0 +1,229 @@
+
+</body>
+</html><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechWorld – Panel Admin</title>
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+  <script src="script.js" defer></script>
+  <style>
+    .admin-main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem; }
+    .admin-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+    .admin-header h1 { color: var(--amarillo); font-size: 1.5rem; }
+    .admin-lock { font-size: 2.5rem; }
+    .admin-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 640px) { .admin-grid { grid-template-columns: repeat(2, 1fr); } }
+    .admin-stat-card {
+      background: #111; border: 1px solid rgba(218,165,32,0.15);
+      border-radius: 12px; padding: 1.25rem;
+      border-top: 3px solid var(--amarillo);
+    }
+    .admin-stat-card h3 { color: #aaa; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .admin-stat-num { font-size: 2rem; font-weight: 700; color: var(--amarillo); }
+    .admin-section { background: #111; border: 1px solid rgba(218,165,32,0.12); border-radius: 12px; padding: 1.5rem; margin-top: 1.5rem; }
+    .admin-section-title { color: var(--amarillo); font-size: 1rem; font-weight: 700; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(218,165,32,0.15); }
+    .login-admin-box {
+      max-width: 400px; margin: 3rem auto;
+      background: #111; border: 1px solid rgba(218,165,32,0.2);
+      border-radius: 16px; overflow: hidden;
+    }
+    .btn-danger { background: crimson; color: white; border: none; padding: 0.4rem 1rem; border-radius: 6px; cursor: pointer; font-family: 'Poppins', sans-serif; font-size: 0.8rem; font-weight: 600; transition: opacity 0.2s; }
+    .btn-danger:hover { opacity: 0.8; }
+  </style>
+</head>
+<body>
+
+  
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="mainNavbar">
+    <div class="navbar-inner">
+      <a href="main.html" class="navbar-logo">
+        <img src="Logo1.png" alt="Logo TechWorld" class="logo-img">
+        <span class="logo-texto">TechWorld</span>
+      </a>
+
+      <button class="navbar-hamburger" id="hamburgerBtn" aria-label="Menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="navbar-links" id="navLinks">
+        <a href="main.html" class="nav-link nav-link-activo" data-page="main">Inicio</a>
+        <a href="login.html" class="nav-link nav-link-cuenta" id="navCuentaLink">
+          <span id="nombreUsuarioNav">Mi Cuenta</span>
+        </a>
+      </nav>
+
+      <div class="navbar-iconos">
+        <div class="navbar-busqueda">
+          <input type="text" class="input-busqueda" id="inputBusqueda" placeholder="Buscar..." aria-label="Buscar productos">
+          <button class="btn-buscar" id="btnBuscar" title="Buscar">🔍</button>
+        </div>
+        <button class="icono-carrito" id="btnCarrito" title="Ver carrito" aria-label="Abrir carrito">
+          🛒 <span class="carrito-badge" id="carritoBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+
+    <!-- Panel login admin -->
+    <div id="adminLoginBox" class="login-admin-box">
+      <div class="modal-header">
+        <h3>🔐 Acceso Administrador</h3>
+      </div>
+      <div style="padding:1.5rem;display:flex;flex-direction:column;gap:0.75rem">
+        <div class="campo">
+          <label for="adminUsuario">Usuario</label>
+          <input class="input-control" type="text" id="adminUsuario" placeholder="admin">
+        </div>
+        <div class="campo">
+          <label for="adminClave">Contraseña</label>
+          <input class="input-control" type="password" id="adminClave" placeholder="••••••">
+        </div>
+        <button class="btn-enviar" id="btnAccederAdmin">Acceder al Panel</button>
+      </div>
+    </div>
+
+    <!-- Panel admin (oculto hasta login) -->
+    <div id="adminPanel" style="display:none">
+      <div class="admin-header">
+        <span class="admin-lock">📊</span>
+        <div>
+          <span class="label-seccion">Panel de Control</span>
+          <h1>Administración TechWorld</h1>
+        </div>
+        <button class="btn-danger" id="btnSalirAdmin" style="margin-left:auto">Salir</button>
+      </div>
+
+      <!-- Estadísticas -->
+      <div class="admin-grid" id="adminStats"></div>
+
+      <!-- Tabla usuarios -->
+      <div class="admin-section">
+        <h2 class="admin-section-title">👥 Usuarios Registrados</h2>
+        <div class="tabla-wrapper" id="tablaUsuarios"></div>
+      </div>
+
+      <!-- Tabla pedidos -->
+      <div class="admin-section">
+        <h2 class="admin-section-title">📦 Historial de Pedidos</h2>
+        <div class="tabla-wrapper" id="tablaPedidos"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+    <p class="copyright">© 2025 TechWorld – Especialistas en Alta Performance</p>
+    </div> 
+  </footer>
+
+  <!-- MODAL CARRITO -->
+  <div class="modal" id="modalCarrito" role="dialog" aria-modal="true">
+    <div class="contenido-modal modal-carrito-contenido">
+      <div class="modal-header">
+        <h3>🛒 Mi Carrito</h3>
+        <button class="btn-cerrar-modal" id="btnCerrarCarrito">✕</button>
+      </div>
+      <div class="carrito-body" id="listaCarrito"></div>
+      <div class="carrito-footer">
+        <div class="carrito-total-row">
+          <span>Total:</span>
+          <span class="carrito-total-precio">S/ <strong id="totalCarrito">0.00</strong></span>
+        </div>
+        <button class="btn-pagar" id="btnPagar">Proceder al Pago 💳</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Admin page-specific logic
+    document.addEventListener('DOMContentLoaded', function() {
+      var ADMIN_USR = 'admin', ADMIN_PWD = 'admin123';
+
+      function getUsuarios() { try { return JSON.parse(localStorage.getItem('tw_usuarios')) || []; } catch { return []; } }
+      function getPedidos()  { try { return JSON.parse(localStorage.getItem('tw_pedidos'))  || []; } catch { return []; } }
+      function formatPrecio(p) { return 'S/ ' + parseFloat(p).toFixed(2); }
+
+      var btnAcceder = document.getElementById('btnAccederAdmin');
+      var btnSalir   = document.getElementById('btnSalirAdmin');
+
+      if (btnAcceder) {
+        btnAcceder.addEventListener('click', function() {
+          var u = (document.getElementById('adminUsuario') || {}).value || '';
+          var c = (document.getElementById('adminClave')   || {}).value || '';
+          if (u.trim() === ADMIN_USR && c.trim() === ADMIN_PWD) {
+            document.getElementById('adminLoginBox').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            cargarDatos();
+          } else {
+            Swal.fire({ title: 'Acceso denegado', icon: 'error', confirmButtonColor: 'midnightblue' });
+          }
+        });
+      }
+
+      if (btnSalir) {
+        btnSalir.addEventListener('click', function() {
+          document.getElementById('adminPanel').style.display = 'none';
+          document.getElementById('adminLoginBox').style.display = 'block';
+        });
+      }
+
+      function cargarDatos() {
+        var usuarios = getUsuarios();
+        var pedidos  = getPedidos();
+        var totalVentas = pedidos.reduce(function(s,p) { return s + (p.total||0); }, 0);
+
+        // Stats
+        var statsEl = document.getElementById('adminStats');
+        if (statsEl) {
+          statsEl.innerHTML =
+            '<div class="admin-stat-card"><h3>Usuarios registrados</h3><div class="admin-stat-num">' + usuarios.length + '</div></div>' +
+            '<div class="admin-stat-card"><h3>Pedidos totales</h3><div class="admin-stat-num">' + pedidos.length + '</div></div>' +
+            '<div class="admin-stat-card"><h3>Total en ventas</h3><div class="admin-stat-num">' + formatPrecio(totalVentas) + '</div></div>' +
+            '<div class="admin-stat-card"><h3>Productos catálogo</h3><div class="admin-stat-num">16</div></div>';
+        }
+
+        // Tabla usuarios
+        var tabUsr = document.getElementById('tablaUsuarios');
+        if (tabUsr) {
+          if (!usuarios.length) {
+            tabUsr.innerHTML = '<p class="sin-usuarios">No hay usuarios registrados.</p>';
+          } else {
+            var h = '<table class="tabla-productos"><thead><tr><th>#</th><th>Nombre</th><th>Usuario</th><th>Correo</th><th>Teléfono</th><th>Dirección</th></tr></thead><tbody>';
+            usuarios.forEach(function(u, i) {
+              h += '<tr><td>'+(i+1)+'</td><td style="text-align:left">'+u.nombre+'</td><td>@'+u.usuario+'</td><td>'+u.correo+'</td><td>'+(u.telefono||'—')+'</td><td>'+(u.direccion||'—')+'</td></tr>';
+            });
+            h += '</tbody></table>';
+            tabUsr.innerHTML = h;
+          }
+        }
+
+        // Tabla pedidos
+        var tabPed = document.getElementById('tablaPedidos');
+        if (tabPed) {
+          if (!pedidos.length) {
+            tabPed.innerHTML = '<p class="sin-usuarios">No hay pedidos aún.</p>';
+          } else {
+            var hp = '<table class="tabla-productos"><thead><tr><th>#</th><th>Usuario</th><th>Fecha</th><th>Total</th><th>Método</th><th>Estado</th><th>Dirección</th></tr></thead><tbody>';
+            pedidos.forEach(function(p, i) {
+              hp += '<tr><td>'+(i+1)+'</td><td>@'+p.usuario+'</td><td style="white-space:nowrap">'+p.fecha+'</td><td class="precio">'+formatPrecio(p.total)+'</td><td>'+p.metodo+'</td><td><span class="badge-estado '+(p.estado==='Confirmado'?'badge-ok':'badge-pend')+'">'+p.estado+'</span></td><td>'+p.direccion+'</td></tr>';
+            });
+            hp += '</tbody></table>';
+            tabPed.innerHTML = hp;
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

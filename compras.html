@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechWorld – Mis Compras</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="mainNavbar">
+    <div class="navbar-inner">
+      <a href="main.html" class="navbar-logo">
+        <img src="Logo1.png" alt="Logo TechWorld" class="logo-img">
+        <span class="logo-texto">TechWorld</span>
+      </a>
+      <button class="navbar-hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="navbar-links" id="navLinks">
+        <a href="main.html"      class="nav-link">Inicio</a>
+        <a href="productos.html" class="nav-link">Productos</a>
+        <a href="compras.html"   class="nav-link nav-link-activo">Mis Compras</a>
+        <a href="login.html"     class="nav-link" id="navCuentaLink">
+          <span id="nombreUsuarioNav">Mi Cuenta</span>
+        </a>
+      </nav>
+      <div class="navbar-iconos">
+        <button class="icono-carrito" id="btnCarrito" title="Carrito" aria-label="Abrir carrito">
+          🛒 <span class="carrito-badge" id="carritoBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MAIN COMPRAS ============ -->
+  <main class="compras-main" id="comprasMain">
+
+    <!-- Vista: NO autenticado -->
+    <div id="comprasNoAuth" class="compras-noauth" style="display:none">
+      <div class="noauth-icono">🔒</div>
+      <h2>Inicia sesión para continuar</h2>
+      <p>Necesitas una cuenta TechWorld para ver tu carrito y realizar pedidos.</p>
+      <div class="noauth-btns">
+        <a href="login.html" class="btn">Iniciar Sesión</a>
+        <a href="login.html" class="btn btn-outline">Crear Cuenta</a>
+      </div>
+    </div>
+
+    <!-- Vista: autenticado -->
+    <div id="comprasAuth" style="display:none">
+
+      <div class="compras-bienvenida">
+        <span class="label-seccion">Panel de compras</span>
+        <h1>🛍️ Mis Compras — <span id="comprasNombreUsuario" class="texto-amarillo"></span></h1>
+        <p>Gestiona tu carrito, datos de entrega e historial de pedidos.</p>
+      </div>
+
+      <div class="compras-layout">
+
+        <!-- ── Carrito actual ── -->
+        <section class="compras-seccion">
+          <h2 class="compras-seccion-titulo">🛒 Carrito Actual</h2>
+
+          <!-- Lista de ítems llenada por JS -->
+          <div id="comprasListaCarrito" class="compras-lista-items">
+            <p class="carrito-vacio-msg">Tu carrito está vacío.</p>
+          </div>
+
+          <div class="compras-subtotal">
+            <span>Subtotal:</span>
+            <span class="texto-amarillo"><strong id="comprasTotalCarrito">S/ 0.00</strong></span>
+          </div>
+
+          <a href="productos.html" class="btn btn-outline compras-seguir">
+            + Seguir comprando
+          </a>
+        </section>
+
+        <!-- ── Checkout ── -->
+        <section class="compras-seccion compras-checkout">
+          <h2 class="compras-seccion-titulo">📦 Datos de Entrega</h2>
+
+          <form id="formCheckout" novalidate>
+
+            <div class="campo">
+              <label for="chkNombre">Nombre del destinatario <span class="req">*</span></label>
+              <input class="input-control" type="text" id="chkNombre" placeholder="Nombre completo" required>
+            </div>
+
+            <div class="campo">
+              <label for="chkTelefono">Teléfono <span class="req">*</span></label>
+              <input class="input-control" type="tel" id="chkTelefono" placeholder="+51 999 000 111" required>
+            </div>
+
+            <div class="campo">
+              <label for="chkDireccion">Dirección de entrega <span class="req">*</span></label>
+              <input class="input-control" type="text" id="chkDireccion" placeholder="Av. Principal 123, Dpto. 4B" required>
+            </div>
+
+            <div class="campo">
+              <label for="chkDistrito">Distrito <span class="req">*</span></label>
+              <input class="input-control" type="text" id="chkDistrito" placeholder="Ej. Miraflores" required>
+            </div>
+
+            <div class="campo">
+              <label for="chkReferencia">Referencia <span class="campo-hint">(opcional)</span></label>
+              <input class="input-control" type="text" id="chkReferencia" placeholder="Frente al parque, edificio azul">
+            </div>
+
+            <!-- Método de pago -->
+            <h2 class="compras-seccion-titulo" style="margin-top:1.5rem">💳 Método de Pago</h2>
+
+            <div class="pago-opciones">
+              <label class="pago-opcion">
+                <input type="radio" name="metodoPago" value="Tarjeta" checked>
+                <span class="pago-opcion-label">💳 Tarjeta crédito/débito</span>
+              </label>
+              <label class="pago-opcion">
+                <input type="radio" name="metodoPago" value="Yape/Plin">
+                <span class="pago-opcion-label">📱 Yape / Plin</span>
+              </label>
+              <label class="pago-opcion">
+                <input type="radio" name="metodoPago" value="Contraentrega">
+                <span class="pago-opcion-label">💵 Contraentrega (efectivo)</span>
+              </label>
+              <label class="pago-opcion">
+                <input type="radio" name="metodoPago" value="Transferencia">
+                <span class="pago-opcion-label">🏦 Transferencia bancaria</span>
+              </label>
+            </div>
+
+            <!-- Panel datos de tarjeta (solo si elige tarjeta) -->
+            <div id="panelTarjeta" class="pago-panel">
+              <div class="campo">
+                <label for="chkCardNum">Número de tarjeta <span class="req">*</span></label>
+                <input class="input-control" type="text" id="chkCardNum"
+                       placeholder="0000 0000 0000 0000" maxlength="19">
+              </div>
+              <div class="campo-row">
+                <div class="campo">
+                  <label for="chkCardExp">Vencimiento <span class="req">*</span></label>
+                  <input class="input-control" type="text" id="chkCardExp" placeholder="MM/AA" maxlength="5">
+                </div>
+                <div class="campo">
+                  <label for="chkCardCvv">CVV <span class="req">*</span></label>
+                  <input class="input-control" type="text" id="chkCardCvv" placeholder="123" maxlength="4">
+                </div>
+              </div>
+            </div>
+
+            <!-- Resumen de totales -->
+            <div class="resumen-checkout">
+              <div class="resumen-fila">
+                <span>Subtotal:</span>
+                <span>S/ <strong id="chkSubtotal">0.00</strong></span>
+              </div>
+              <div class="resumen-fila">
+                <span>Envío:</span>
+                <span>S/ <strong id="chkEnvio">15.00</strong></span>
+              </div>
+              <div class="resumen-fila resumen-total">
+                <span>TOTAL:</span>
+                <span class="texto-amarillo">S/ <strong id="chkTotal">0.00</strong></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-pagar" id="btnConfirmarCompra">
+              Confirmar Pedido 🚀
+            </button>
+
+          </form>
+        </section>
+
+      </div>
+
+      <!-- ── Historial de pedidos ── -->
+      <section class="compras-seccion compras-historial">
+        <h2 class="compras-seccion-titulo">📋 Historial de Pedidos</h2>
+        <div id="historialPedidos">
+          <p class="carrito-vacio-msg">Aún no tienes pedidos registrados.</p>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-inner">
+      <span class="logo-texto">TechWorld</span>
+      <nav class="footer-links">
+        <a href="main.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="productos.html">Productos</a>
+        <a href="login.html">Mi Cuenta</a>
+      </nav>
+      <p class="copyright">© 2025 TechWorld – Especialistas en Alta Performance</p>
+      <a href="admin.html" class="btn-admin-footer">🔐 Admin</a>
+    </div>
+  </footer>
+
+  <!-- MODAL CARRITO FLOTANTE -->
+  <div class="modal" id="modalCarrito" role="dialog" aria-modal="true">
+    <div class="contenido-modal modal-carrito-contenido">
+      <div class="modal-header">
+        <h3>🛒 Mi Carrito</h3>
+        <button class="btn-cerrar-modal" id="btnCerrarCarrito">✕</button>
+      </div>
+      <div class="carrito-body" id="listaCarrito"></div>
+      <div class="carrito-footer">
+        <div class="carrito-total-row">
+          <span>Total:</span>
+          <span class="carrito-total-precio">S/ <strong id="totalCarrito">0.00</strong></span>
+        </div>
+        <a href="compras.html" class="btn-pagar">Proceder al Pago 💳</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

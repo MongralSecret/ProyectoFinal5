@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechWorld – Nosotros</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="mainNavbar">
+    <div class="navbar-inner">
+      <a href="main.html" class="navbar-logo">
+        <img src="Logo1.png" alt="Logo TechWorld" class="logo-img">
+        <span class="logo-texto">TechWorld</span>
+      </a>
+      <button class="navbar-hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="navbar-links" id="navLinks">
+        <a href="main.html"      class="nav-link">Inicio</a>
+        <a href="nosotros.html"  class="nav-link nav-link-activo">Nosotros</a>
+        <a href="productos.html" class="nav-link">Productos</a>
+        <a href="login.html"     class="nav-link" id="navCuentaLink">
+          <span id="nombreUsuarioNav">Mi Cuenta</span>
+        </a>
+      </nav>
+      <div class="navbar-iconos">
+        <button class="icono-carrito" id="btnCarrito" title="Carrito" aria-label="Abrir carrito">
+          🛒 <span class="carrito-badge" id="carritoBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO NOSOTROS ============ -->
+  <section class="hero hero-pagina">
+    <div class="hero-overlay"></div>
+    <div class="hero-contenido">
+      <span class="hero-eyebrow">Conoce al equipo</span>
+      <h1 class="hero-titulo">Sobre <span>TechWorld</span></h1>
+    </div>
+  </section>
+
+  <!-- ============ CONTENIDO ============ -->
+  <main class="contenedor-principal">
+
+    <h2 class="subtitulo-seccion">Quiénes Somos</h2>
+
+    <section class="grid-corporativo">
+      <div class="tarjeta-corp">
+        <h3>🎯 Misión</h3>
+        <p>Brindar soluciones tecnológicas integrales a estudiantes y profesionales, ofreciendo hardware de alta calidad que potencie la innovación y el aprendizaje en el campo de la ingeniería y el desarrollo.</p>
+      </div>
+      <div class="tarjeta-corp">
+        <h3>🚀 Visión</h3>
+        <p>Ser la tienda líder en tecnología avanzada para el año 2030, reconocida por impulsar el crecimiento académico y profesional de la comunidad tecnológica a través de equipos de alto rendimiento.</p>
+      </div>
+      <div class="tarjeta-corp">
+        <h3>💎 Valores</h3>
+        <ul class="lista-valores">
+          <li>✔ Innovación constante</li>
+          <li>✔ Compromiso con la educación</li>
+          <li>✔ Excelencia en servicio técnico</li>
+          <li>✔ Transparencia y honestidad</li>
+        </ul>
+      </div>
+    </section>
+
+    <h3 class="titulo-instalaciones">Nuestras Instalaciones</h3>
+    <img src="empresa.png" alt="Local de TechWorld" class="foto-empresa">
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-inner">
+      <span class="logo-texto">TechWorld</span>
+      <nav class="footer-links">
+        <a href="main.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="login.html">Mi Cuenta</a>
+      </nav>
+      <p class="copyright">© 2025 TechWorld – Especialistas en Alta Performance</p>
+    </div>
+  </footer>
+
+  <!-- MODAL CARRITO -->
+  <div class="modal" id="modalCarrito" role="dialog" aria-modal="true">
+    <div class="contenido-modal modal-carrito-contenido">
+      <div class="modal-header">
+        <h3>🛒 Mi Carrito</h3>
+        <button class="btn-cerrar-modal" id="btnCerrarCarrito">✕</button>
+      </div>
+      <div class="carrito-body" id="listaCarrito"></div>
+      <div class="carrito-footer">
+        <div class="carrito-total-row">
+          <span>Total:</span>
+          <span class="carrito-total-precio">S/ <strong id="totalCarrito">0.00</strong></span>
+        </div>
+        <a href="compras.html" class="btn-pagar">Proceder al Pago 💳</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

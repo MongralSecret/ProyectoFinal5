@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechWorld – Catálogo de Productos</title>
+  <link rel="stylesheet" href="estilos.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="mainNavbar">
+    <div class="navbar-inner">
+      <a href="main.html" class="navbar-logo">
+        <img src="Logo1.png" alt="Logo TechWorld" class="logo-img">
+        <span class="logo-texto">TechWorld</span>
+      </a>
+      <button class="navbar-hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="navbar-links" id="navLinks">
+        <a href="main.html"      class="nav-link">Inicio</a>
+        <a href="nosotros.html"  class="nav-link">Nosotros</a>
+        <a href="productos.html" class="nav-link nav-link-activo">Productos</a>
+        <a href="login.html"     class="nav-link" id="navCuentaLink">
+          <span id="nombreUsuarioNav">Mi Cuenta</span>
+        </a>
+      </nav>
+      <div class="navbar-iconos">
+        <div class="navbar-busqueda">
+          <input type="text" class="input-busqueda" id="inputBusqueda" placeholder="Buscar…" aria-label="Buscar">
+          <button class="btn-buscar" id="btnBuscar">🔍</button>
+        </div>
+        <button class="icono-carrito" id="btnCarrito" title="Carrito" aria-label="Abrir carrito">
+          🛒 <span class="carrito-badge" id="carritoBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero hero-pagina">
+    <div class="hero-overlay"></div>
+    <div class="hero-contenido">
+      <span class="hero-eyebrow">Lo mejor en tecnología</span>
+      <h1 class="hero-titulo">Catálogo de <span>Productos</span></h1>
+    </div>
+  </section>
+
+  <!-- ============ CATÁLOGO + CARRITO ============ -->
+  <main class="contenedor-productos">
+
+    <!-- Tabla de productos -->
+    <div class="contenedor-tabla-responsive">
+      <table class="tabla-productos">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Beneficio</th>
+            <th>Precio</th>
+            <th>Agregar</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoTabla">
+          <!-- Filas generadas dinámicamente por script.js (CATÁLOGO) -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Carrito lateral dinámico -->
+    <section class="carrito-resumen">
+      <h2 class="carrito-titulo">🛒 Tu Carrito</h2>
+      <ul class="lista-carrito-lateral" id="listaCarritoLateral">
+        <li class="carrito-vacio">Aún no agregaste productos.</li>
+      </ul>
+      <div class="carrito-pie">
+        <p class="carrito-total-lateral">Total: S/ <span id="totalLateral">0.00</span></p>
+        <div class="carrito-pie-botones">
+          <button class="btn btn-outline" id="btnVaciarCarrito">Vaciar</button>
+          <a href="compras.html" class="btn">Pagar →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-inner">
+      <span class="logo-texto">TechWorld</span>
+      <nav class="footer-links">
+        <a href="main.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="login.html">Mi Cuenta</a>
+      </nav>
+      <p class="copyright">© 2025 TechWorld – Especialistas en Alta Performance</p>
+    </div>
+  </footer>
+
+  <!-- MODAL CARRITO FLOTANTE -->
+  <div class="modal" id="modalCarrito" role="dialog" aria-modal="true">
+    <div class="contenido-modal modal-carrito-contenido">
+      <div class="modal-header">
+        <h3>🛒 Mi Carrito</h3>
+        <button class="btn-cerrar-modal" id="btnCerrarCarrito">✕</button>
+      </div>
+      <div class="carrito-body" id="listaCarrito"></div>
+      <div class="carrito-footer">
+        <div class="carrito-total-row">
+          <span>Total:</span>
+          <span class="carrito-total-precio">S/ <strong id="totalCarrito">0.00</strong></span>
+        </div>
+        <a href="compras.html" class="btn-pagar">Proceder al Pago 💳</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

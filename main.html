@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechWorld – Especialistas en Alta Performance</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- BARRA DE OFERTA -->
+  <div id="notificacion" class="notificacion">
+    🔥 ¡Oferta por tiempo limitado! 10% de descuento en laptops este mes.
+    <button onclick="cerrarNotificacion()" class="notificacion-cerrar">✕</button>
+  </div>
+
+  <!--  NAVBAR  -->
+  <header class="navbar" id="mainNavbar">
+    <div class="navbar-inner">
+
+      <a href="#" class="navbar-logo" id="logoVideoBtn" title="Click para ver video de TechWorld" aria-label="Reproducir video de TechWorld">
+        <img src="Logo1.png" alt="Logo TechWorld" class="logo-img">
+      </a>
+      <span class="logo-texto">TechWorld</span>
+      
+      <button class="navbar-hamburger" id="hamburgerBtn" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="navbar-links" id="navLinks">
+        <a href="main.html"       class="nav-link nav-link-activo">Inicio</a>
+        <a href="nosotros.html"   class="nav-link">Nosotros</a>
+        <a href="productos.html"  class="nav-link">Productos</a>
+        <a href="login.html"      class="nav-link" id="navCuentaLink">
+          <span id="nombreUsuarioNav">Mi Cuenta</span>
+        </a>
+      </nav>
+
+      <div class="navbar-iconos">
+        <div class="navbar-busqueda">
+          <input type="text" class="input-busqueda" id="inputBusqueda" placeholder="Buscar…" aria-label="Buscar">
+          <button class="btn-buscar" id="btnBuscar" title="Buscar">🔍</button>
+        </div>
+        <button class="icono-carrito" id="btnCarrito" title="Carrito" aria-label="Abrir carrito">
+          🛒 <span class="carrito-badge" id="carritoBadge">0</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <div class="video-wrap" id="videoWrap">
+    <div class="video-inner">
+      <button class="video-cerrar" id="videoCerrarBtn" title="Cerrar video">✕</button>
+      <video id="miVideo" playsinline>
+        <source src="video.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <!--  BANNER PUBLICITARIO  -->
+  <section class="banner-pub">
+    <a href="productos.html" title="Ver ofertas">
+      <img src="publi.png" alt="Oferta especial TechWorld" class="img-responsiva">
+    </a>
+  </section>
+
+  <!--  TARJETAS  -->
+  <main class="seccion" id="sec-tarjetas">
+    <div class="seccion-cabecera">
+      <span class="label-seccion">Explora TechWorld</span>
+      <div class="separador-amarillo"></div>
+    </div>
+
+    <!-- Mensaje cuando la búsqueda no da resultados -->
+    <p id="msgSinResultados" class="msg-sin-resultados" style="display:none">
+      Sin resultados para tu búsqueda.
+    </p>
+
+    <div class="grid-cards" id="gridCards">
+
+      <div class="card" data-nombre="nosotros empresa quienes somos">
+        <div class="card-img">
+          <img src="nos.png" alt="Nosotros – TechWorld" class="img-producto" loading="lazy">
+          <div class="card-overlay">
+            <a href="nosotros.html" class="button-card">Ver Nosotros →</a>
+          </div>
+        </div>
+        <div class="card-label">🏢 Nosotros</div>
+      </div>
+
+      <div class="card" data-nombre="productos catalogo hardware gaming componentes">
+        <div class="card-img">
+          <img src="pcgamer.jpg" alt="Catálogo de Productos" class="img-producto" loading="lazy">
+          <div class="card-overlay">
+            <a href="productos.html" class="button-card">Ver Productos →</a>
+          </div>
+        </div>
+        <div class="card-label">🖥️ Productos</div>
+      </div>
+
+      <div class="card" data-nombre="compras carrito pago pedido">
+        <div class="card-img">
+          <img src="empezar.png" alt="Comprar en TechWorld" class="img-producto" loading="lazy">
+          <div class="card-overlay">
+            <a href="compras.html" class="button-card">Ir al Carrito →</a>
+          </div>
+        </div>
+        <div class="card-label">🛒 Comprar</div>
+      </div>
+
+      <div class="card" data-nombre="cuenta login registro acceso iniciar sesion">
+        <div class="card-img">
+          <img src="log.png" alt="Mi Cuenta" class="img-producto" loading="lazy">
+          <div class="card-overlay">
+            <a href="login.html" class="button-card" id="cardCuentaLink">Mi Cuenta →</a>
+          </div>
+        </div>
+        <div class="card-label" id="cardCuentaLabel">👤 Mi Cuenta</div>
+      </div>
+
+    </div>
+  </main>
+  
+    <!--  HERO  -->
+  <section class="hero" id="sec-inicio">
+    <div class="hero-overlay"></div>
+    <div class="hero-contenido">
+      <span class="hero-eyebrow">Especialistas en Alta Performance</span>
+      <h1 class="hero-titulo">Equipa tu <span>mundo tech</span> con lo mejor</h1>
+      <p class="hero-subtitulo">PCs gamer, workstations, componentes y periféricos al mejor precio.</p>
+      <div class="hero-botones">
+        <a href="productos.html" class="btn">Ver Catálogo →</a>
+        <a href="compras.html"   class="btn btn-outline">Comprar Ahora</a>
+      </div>
+    </div>
+  </section>
+    
+ <!--  ACORDEÓN  -->
+  <section class="secciones-acordeon">
+      
+    <!-- CONTACTO -->
+    <div class="acordeon-item" id="sec-contacto">
+      <button class="acordeon-header" data-target="panel-contacto">
+        <span>📬 Contacto</span><span class="acordeon-icon">＋</span>
+      </button>
+      <div class="acordeon-panel" id="panel-contacto">
+        <div class="panel-contenido">
+          <h3 class="titulo-formulario">¿Buscas un equipo a medida? Contáctanos</h3>
+          <form class="formulario-contacto" id="formContacto" onsubmit="guardarMensaje(event)" novalidate>
+            <div class="campo">
+              <label for="cNombre">Nombre Completo *</label>
+              <input class="input-control" type="text" id="cNombre" placeholder="Ej. Ana García" required>
+            </div>
+            <div class="campo">
+              <label for="cEmail">Correo Electrónico *</label>
+              <input class="input-control" type="email" id="cEmail" placeholder="correo@ejemplo.com" required>
+            </div>
+            <div class="campo">
+              <label for="cTelefono">Teléfono</label>
+              <input class="input-control" type="tel" id="cTelefono" placeholder="+51 999 888 777">
+            </div>
+            <div class="campo">
+              <label for="cInteres">¿En qué estás interesado?</label>
+              <select class="select-control" id="cInteres">
+                <option value="">-- Selecciona una opción --</option>
+                <option value="PC Gamer">PC Gamer</option>
+                <option value="Workstation">Workstation</option>
+                <option value="Componentes">Componentes sueltos</option>
+                <option value="Armado personalizado">Armado personalizado</option>
+                <option value="Soporte técnico">Soporte técnico</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="cMensaje">Mensaje</label>
+              <textarea class="textarea-control" id="cMensaje" rows="3" placeholder="Cuéntanos más sobre lo que necesitas..."></textarea>
+            </div>
+             <div class="campo">
+              <label for="cMensaje"></label>
+            </div> 
+                <button type="submit" class="btn-enviar">Enviar Mensaje ✉️</button>
+            <div id="cargandoSpinner"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- UBICACIÓN -->
+    <div class="acordeon-item" id="sec-ubicacion">
+      <button class="acordeon-header" data-target="panel-ubicacion">
+        <span>📍 Ubicación</span><span class="acordeon-icon">＋</span>
+      </button>
+      <div class="acordeon-panel" id="panel-ubicacion">
+        <div class="panel-contenido panel-centrado">
+          <h3>Encuéntranos aquí</h3>
+          <p>Av. Tecnología 1234, Lima, Perú</p>
+          <p>Lunes a Sábado: 9am – 8pm</p>
+          <a href="https://maps.app.goo.gl/eeJq6Eh2NNCdbp6D6" target="_blank" class="enlace-imagen" title="Conoce nuestro local">
+          <img src="mapa.png" alt="Mapa de ubicación" class="mapa-img img-responsiva" loading="lazy">
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- OFERTAS -->
+    <div class="acordeon-item" id="sec-ofertas">
+      <button class="acordeon-header" data-target="panel-ofertas">
+        <span>🏷️ Ofertas</span><span class="acordeon-icon">＋</span>
+      </button>
+      <div class="acordeon-panel" id="panel-ofertas">
+        <div class="panel-contenido panel-centrado">
+          <h3>Promociones del mes</h3>
+          <p>Descuentos de hasta <strong>30%</strong> en periféricos y componentes seleccionados.</p>
+          <a href="Productos.html" class="btn">Ver Ofertas →</a>
+        </div>
+      </div>
+    </div>
+
+  </section>
+  
+  
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-inner">
+      <span class="logo-texto">TechWorld</span>
+      <nav class="footer-links">
+        <a href="nosotros.html">Nosotros</a>
+        <a href="productos.html">Productos</a>
+        <a href="compras.html">Compras</a>
+        <a href="login.html">Mi Cuenta</a>
+      </nav>
+      <p class="copyright">© 2025 TechWorld – Especialistas en Alta Performance</p>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL CARRITO ============ -->
+  <div class="modal" id="modalCarrito" role="dialog" aria-modal="true" aria-label="Carrito de compras">
+    <div class="contenido-modal modal-carrito-contenido">
+      <div class="modal-header">
+        <h3>🛒 Mi Carrito</h3>
+        <button class="btn-cerrar-modal" id="btnCerrarCarrito" aria-label="Cerrar carrito">✕</button>
+      </div>
+      <div class="carrito-body" id="listaCarrito"></div>
+      <div class="carrito-footer">
+        <div class="carrito-total-row">
+          <span>Total:</span>
+          <span class="carrito-total-precio">S/ <strong id="totalCarrito">0.00</strong></span>
+        </div>
+        <a href="compras.html" class="btn-pagar">Proceder al Pago 💳</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
